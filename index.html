@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BNG — Building New Generation</title>
+
+    <!-- Tu peux enlever ce preload si tu n'affiches plus ce logo au header -->
+    <!-- <link rel="preload" href="img/Bng logo.JPG" as="image" /> -->
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a href="#" class="brand" aria-label="Accueil BNG">
+          <img src="img/Bng logo.JPG" alt="Logo BNG" class="logo" />
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="menu">☰</button>
+        <ul id="menu" class="menu">
+          <li><a href="#hero">Accueil</a></li>
+          <li><a href="#events">Événements</a></li>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <section id="hero" class="hero">
+        <h1>BNG</h1>
+        <p class="tagline">Building New Generation</p>
+        <button id="ctaEvents" class="btn btn-primary">Voir nos événements</button>
+      </section>
+    </header>
+
+    <main>
+      <!-- ===== Carrousel ===== -->
+      <section class="carousel" aria-label="Galerie BNG">
+        <div class="carousel-track" data-autoplay="true" data-interval="3500">
+          <img src="img/IMG_4197.JPEG.jpg" alt="Ambiance 3" />
+          <img src="img/20181101-IMG_7255[1].jpg" alt="Scène YOLO 1" />
+          <img src="img/20181101-IMG_7291[1].jpg" alt="Scène YOLO 2" />
+          <img src="img/20181101-IMG_7318[1].jpg" alt="Scène YOLO 3" />
+          <img src="img/IMG-20250826-WA0035.jpg" alt="Public 1" />
+          <img src="img/IMG_4267.JPEG.jpg" alt="Public 2" />
+          <img src="img/IMG-20250826-WA0044.jpg" alt="Artistes 1" />
+          <img src="img/IMG_4257.JPEG.jpg" alt="Ambiance 1" />
+          <img src="img/IMG_4264.JPEG.jpg" alt="Ambiance 2" />
+        </div>
+        <button class="carousel-btn prev" aria-label="Image précédente">‹</button>
+        <button class="carousel-btn next" aria-label="Image suivante">›</button>
+        <div class="carousel-dots" role="tablist" aria-label="Navigation des slides"></div>
+      </section>
+
+      <!-- ===== Événements à venir ===== -->
+      <section id="events" class="events">
+        <h2 class="section-title"><span>Événements à venir</span></h2>
+
+        <ol class="timeline">
+          <li class="tl-item">
+            <time datetime="2026-06-27" class="tl-date">
+              <span class="day">27</span>
+              <span class="month">Juin</span>
+              <span class="year">2026</span>
+            </time>
+            <div class="tl-card">
+              <h3 class="tl-title">Yolo International Festival</h3>
+              <p class="tl-meta">Montréal, Canada</p>
+              <div class="tl-actions">
+                <a href="#tickets" class="btn btn-primary btn--sm">🎟️ Acheter un billet</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <time datetime="2026-05-27" class="tl-date">
+              <span class="day">27</span>
+              <span class="month">Mai</span>
+              <span class="year">2026</span>
+            </time>
+            <div class="tl-card">
+              <h3 class="tl-title">Piano Piano</h3>
+              <p class="tl-meta">Montréal, Canada</p>
+              <div class="tl-actions">
+                <a href="#tickets" class="btn btn-primary btn--sm">🎟️ Acheter un billet</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <time datetime="2026-07-22" class="tl-date">
+              <span class="day">22</span>
+              <span class="month">Juillet</span>
+              <span class="year">2026</span>
+            </time>
+            <div class="tl-card">
+              <h3 class="tl-title">Oblaka</h3>
+              <p class="tl-meta">Montréal, Canada</p>
+              <div class="tl-actions">
+                <a href="#tickets" class="btn btn-primary btn--sm">🎟️ Acheter un billet</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <time datetime="2026-11-01" class="tl-date">
+              <span class="day">01</span>
+              <span class="month">Nov.</span>
+              <span class="year">2026</span>
+            </time>
+            <div class="tl-card">
+              <h3 class="tl-title">La maison hantée</h3>
+              <p class="tl-meta">Montréal, Canada</p>
+              <div class="tl-actions">
+                <a href="#tickets" class="btn btn-primary btn--sm">🎟️ Acheter un billet</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <p class="events-past">
+          <a class="link" href="#past">Événements passés</a>
+        </p>
+      </section>
+
+      <!-- ===== Événements passés (photos + vidéos) ===== -->
+      <section id="past" class="past">
+        <h2 class="section-title"><span>Événements passés</span></h2>
+
+        <!-- Filtres -->
+        <div class="media-filters" role="tablist" aria-label="Filtrer les médias">
+          <button class="chip active" data-filter="all" role="tab" aria-selected="true">Tout</button>
+          <button class="chip" data-filter="image" role="tab" aria-selected="false">Photos</button>
+          <button class="chip" data-filter="video" role="tab" aria-selected="false">Vidéos</button>
+        </div>
+
+        <!-- Grille médias -->
+        <div class="media-grid">
+          <!-- Photos série WhatsApp (une carte par image) -->
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0030.jpg"><img src="img/IMG-20250826-WA0030.jpg" alt="Événement — Photo 1" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0031.jpg"><img src="img/IMG-20250826-WA0031.jpg" alt="Événement — Photo 2" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0032.jpg"><img src="img/IMG-20250826-WA0032.jpg" alt="Événement — Photo 3" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0033.jpg"><img src="img/IMG-20250826-WA0033.jpg" alt="Événement — Photo 4" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0034.jpg"><img src="img/IMG-20250826-WA0034.jpg" alt="Événement — Photo 5" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0035.jpg"><img src="img/IMG-20250826-WA0035.jpg" alt="Événement — Photo 6" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0036.jpg"><img src="img/IMG-20250826-WA0036.jpg" alt="Événement — Photo 7" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0037.jpg"><img src="img/IMG-20250826-WA0037.jpg" alt="Événement — Photo 8" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0038.jpg"><img src="img/IMG-20250826-WA0038.jpg" alt="Événement — Photo 9" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0039.jpg"><img src="img/IMG-20250826-WA0039.jpg" alt="Événement — Photo 10" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0040.jpg"><img src="img/IMG-20250826-WA0040.jpg" alt="Événement — Photo 11" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0041.jpg"><img src="img/IMG-20250826-WA0041.jpg" alt="Événement — Photo 12" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0042.jpg"><img src="img/IMG-20250826-WA0042.jpg" alt="Événement — Photo 13" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0043.jpg"><img src="img/IMG-20250826-WA0043.jpg" alt="Événement — Photo 14" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG-20250826-WA0044.jpg"><img src="img/IMG-20250826-WA0044.jpg" alt="Événement — Photo 15" loading="lazy"></a>
+
+          <!-- Autres photos (2018…) -->
+          <a class="media" data-type="image" href="img/IMG_4193.JPEG.jpg"><img src="img/IMG_4193.JPEG.jpg" alt="Public — Photo" loading="lazy"></a>
+          <a class="media" data-type="image" href="img/IMG_4196.JPEG.jpg"><img src="img/IMG_4196.JPEG.jpg" alt="DJ set — Photo" loading="lazy"></a>
+
+          <!-- Vidéos (utiliser un poster image + data-src vers .mp4) -->
+          <button class="media" type="button" data-type="video"
+                  data-src="video/WhatsApp-Vidéo-2025-08-26.mp4"
+                  data-poster="img/IMG_4193.JPEG.jpg"
+                  aria-label="Aftermovie YOLO">
+            <img src="video/WhatsApp-Vidéo-2025-08-26.mp4" alt="Aftermovie — miniature" loading="lazy">
+            <span class="play-badge" aria-hidden="true">▶</span>
+          </button>
+
+          <button class="media" type="button" data-type="video"
+                  data-src="/video/WhatsApp-Vidéo-2025-08-27.mp4"
+                  data-poster="/img/IMG-20250826-WA0044.jpg"
+                  aria-label="Showcase BNG">
+            <img src="/video/WhatsApp-Vidéo-2025-08-27.mp4" alt="Showcase — miniature" loading="lazy">
+            <span class="play-badge" aria-hidden="true">▶</span>
+          </button>
+
+          <!--
+            Si tu veux utiliser tes fichiers WhatsApp avec espaces/accents dans le nom,
+            laisse-les mais assure-toi que le chemin est correct OU renomme-les en noms simples.
+            Exemple d'URL encodée (si tu gardes les espaces/accents) :
+            data-src="/videos/WhatsApp%20Vid%C3%A9o%202025-08-26%20%C3%A0%2019.20.57_d28f8f6c.mp4"
+          -->
+        </div>
+      </section>
+
+      <!-- Lightbox (overlay image/vidéo) -->
+      <div id="lightbox" class="lightbox" hidden>
+        <button class="lightbox-close" aria-label="Fermer">×</button>
+        <div class="lightbox-inner" role="dialog" aria-modal="true">
+          <img class="lightbox-img" alt="">
+          <video class="lightbox-video" controls playsinline></video>
+        </div>
+      </div>
+
+      <!-- ===== À propos ===== -->
+      <section id="about" class="about">
+        <div class="about-wrap">
+          <h2 class="section-title"><span>À propos</span></h2>
+          <p class="lede">
+            BNG est une association de jeunes qui a pour objectif de promouvoir les jeunes talents et la culture urbaine.
+            Nous organisons des événements, des ateliers et des formations pour aider les jeunes à développer leurs compétences et à se faire connaître.
+            Notre mission est de créer une plateforme dynamique où les jeunes artistes peuvent s'exprimer, se rencontrer, et collaborer.
+            Nous croyons en la force de la créativité et de l'innovation pour transformer les idées en réalité.
+          </p>
+
+          <div class="kpis">
+            <div class="kpi"><strong>100+</strong><span>artistes soutenus</span></div>
+            <div class="kpi"><strong>30+</strong><span>événements</span></div>
+            <div class="kpi"><strong>5+</strong><span>pays présents</span></div>
+            <div class="kpi"><strong>5</strong><span>programmes annuels</span></div>
+          </div>
+
+          <aside class="about-card" id="contact">
+            <h3>Contact</h3>
+            <p>
+              Rejoignez-nous pour faire partie de cette aventure passionnante et contribuer à la dynamique de la culture urbaine.
+              Que vous soyez artiste, musicien, danseur, photographe, vidéaste, ou simplement passionné, BNG est l’endroit idéal pour vous.
+              Pour toute question, suggestion ou collaboration, n’hésitez pas à nous contacter.
+            </p>
+            <p class="contact-note">Restons en contact</p>
+            <div class="contact-buttons">
+              <a class="btn btn-outline" href="mailto:bnght2021@gmail.com">✉️ Mail</a>
+              <a class="btn btn-instagram" href="https://www.instagram.com/bng_509?igsh=MTlkejF2dHNjM2Nodw==" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.1em;height:1.1em;vertical-align:-0.15em;margin-right:.4rem">
+                  <path fill="#fff" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6-.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>
+                </svg>
+                Instagram
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2025 BNG. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Assure-toi que ton JS (carrousel + galerie passés) est bien dans ce fichier -->
+    <script type="module" src="/js/bng.js"></script>
+  </body>
+</html>
