@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/style.css" />
+     <script type="module" src="js/bng.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -52,71 +53,67 @@
         <div class="carousel-dots" role="tablist" aria-label="Navigation des slides"></div>
       </section>
 
-      <!-- ===== Événements à venir ===== -->
-      <section id="events" class="events">
-        <h2 class="section-title"><span>Événements à venir</span></h2>
-
-        <ol class="timeline">
-          <li class="tl-item">
-            <time datetime="2026-06-27" class="tl-date">
-              <span class="day">27</span>
-              <span class="month">Juin</span>
-              <span class="year">2026</span>
-            </time>
-            <div class="tl-card">
-              <h3 class="tl-title">Yolo International Festival</h3>
-              <p class="tl-meta">Montréal, Canada</p>
-              <div class="tl-actions">
-                <a href="#tickets" class="btn btn-primary btn--sm">🎟️ Acheter un billet</a>
-              </div>
+      <section class="events" id="events">
+    <h2 class="section-title"><span>Événements à venir</span></h2>
+    <ul class="timeline">
+        <li class="tl-item">
+            <div class="tl-date">
+                <span class="day">27</span>
+                <span class="month">JUIN</span>
+                <span class="year">2026</span>
             </div>
-          </li>
-
-          <li class="tl-item">
-            <time datetime="2026-05-27" class="tl-date">
-              <span class="day">27</span>
-              <span class="month">Mai</span>
-              <span class="year">2026</span>
-            </time>
             <div class="tl-card">
-              <h3 class="tl-title">Piano Piano</h3>
-              <p class="tl-meta">Montréal, Canada</p>
-              <div class="tl-actions">
-                <a href="#tickets" class="btn btn-primary btn--sm">🎟️ Acheter un billet</a>
-              </div>
+                <h3 class="tl-title">Yolo International Festival</h3>
+                <p class="tl-meta">Montréal, Canada</p>
+                <div class="tl-actions">
+                    <a href="#" class="btn btn-primary">Acheter un billet</a>
+                </div>
             </div>
-          </li>
-
-          <li class="tl-item">
-            <time datetime="2026-07-22" class="tl-date">
-              <span class="day">22</span>
-              <span class="month">Juillet</span>
-              <span class="year">2026</span>
-            </time>
+        </li>
+        <li class="tl-item">
+            <div class="tl-date">
+                <span class="day">27</span>
+                <span class="month">MAI</span>
+                <span class="year">2026</span>
+            </div>
             <div class="tl-card">
-              <h3 class="tl-title">Oblaka</h3>
-              <p class="tl-meta">Montréal, Canada</p>
-              <div class="tl-actions">
-                <a href="#tickets" class="btn btn-primary btn--sm">🎟️ Acheter un billet</a>
-              </div>
+                <h3 class="tl-title">Piano Piano</h3>
+                <p class="tl-meta">Montréal, Canada</p>
+                <div class="tl-actions">
+                    <a href="#" class="btn btn-primary">Acheter un billet</a>
+                </div>
             </div>
-          </li>
-
-          <li class="tl-item">
-            <time datetime="2026-11-01" class="tl-date">
-              <span class="day">01</span>
-              <span class="month">Nov.</span>
-              <span class="year">2026</span>
-            </time>
+        </li>
+        <li class="tl-item">
+            <div class="tl-date">
+                <span class="day">22</span>
+                <span class="month">JUILLET</span>
+                <span class="year">2026</span>
+            </div>
             <div class="tl-card">
-              <h3 class="tl-title">La maison hantée</h3>
-              <p class="tl-meta">Montréal, Canada</p>
-              <div class="tl-actions">
-                <a href="#tickets" class="btn btn-primary btn--sm">🎟️ Acheter un billet</a>
-              </div>
+                <h3 class="tl-title">Oblaka</h3>
+                <p class="tl-meta">Montréal, Canada</p>
+                <div class="tl-actions">
+                    <a href="#" class="btn btn-primary">Acheter un billet</a>
+                </div>
             </div>
-          </li>
-        </ol>
+        </li>
+        <li class="tl-item">
+            <div class="tl-date">
+                <span class="day">01</span>
+                <span class="month">NOV.</span>
+                <span class="year">2026</span>
+            </div>
+            <div class="tl-card">
+                <h3 class="tl-title">La maison hantée</h3>
+                <p class="tl-meta">Montréal, Canada</p>
+                <div class="tl-actions">
+                    <a href="#" class="btn btn-primary">Acheter un billet</a>
+                </div>
+            </div>
+        </li>
+    </ul>
+</section>
 
         <p class="events-past">
           <a class="link" href="#past">Événements passés</a>
@@ -170,7 +167,7 @@
                   data-src="/video/WhatsApp-Vidéo-2025-08-27.mp4"
                   data-poster="/img/IMG-20250826-WA0044.jpg"
                   aria-label="Showcase BNG">
-            <img src="/video/WhatsApp-Vidéo-2025-08-27.mp4" alt="Showcase — miniature" loading="lazy">
+            <img src="video/WhatsApp-Vidéo-2025-08-27.mp4" alt="Showcase — miniature" loading="lazy">
             <span class="play-badge" aria-hidden="true">▶</span>
           </button>
 
@@ -237,6 +234,6 @@
     </footer>
 
     <!-- Assure-toi que ton JS (carrousel + galerie passés) est bien dans ce fichier -->
-    <script type="module" src="/js/bng.js"></script>
+   
   </body>
 </html>

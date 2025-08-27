@@ -34,7 +34,8 @@ if (cta) {
 
   if (!container || !track || !dotsContainer) return;
 
-  const slides = Array.from(track.children);
+  // ⬇️ récupère <img> ou <picture> (plus robuste que .children)
+  const slides = Array.from(track.querySelectorAll('img, picture'));
   if (slides.length === 0) return;
 
   let index = 0;
@@ -131,15 +132,16 @@ if (cta) {
     if (document.hidden) stop(); else start();
   });
 
-  // Lazy loading robuste (img ou picture>img)
+  // Lazy loading robuste (img dans <img> ou <picture>)
   slides.forEach(slide => {
-    (slide.querySelector('img') || slide).setAttribute('loading', 'lazy');
+    (slide.querySelector?.('img') || slide).setAttribute('loading', 'lazy');
   });
 
-  // Recalcule la position si la fenêtre change de taille
+  // Recalcule position sur resize + rotation
   window.addEventListener('resize', update);
+  window.addEventListener('orientationchange', () => setTimeout(update, 300));
 
-  // Démarrage
+  // Go!
   update();
   start();
 })();
@@ -155,6 +157,9 @@ if (cta) {
   document.querySelector('.events-past .link')?.setAttribute('href', '#past');
 
   if (!grid) return;
+
+  // Fallback CSS.escape (vieux Safari)
+  const esc = (s) => (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/["\\]/g, '\\$&');
 
   // Filtres
   chips.forEach(chip => {
@@ -182,20 +187,23 @@ if (cta) {
     lbVid.pause(); lbVid.removeAttribute('src'); lbVid.removeAttribute('poster'); lbVid.style.display = 'none';
     lb.hidden = false; document.documentElement.style.overflow = 'hidden';
   }
+
   function openVideo(src, poster){
     if (!lb || !lbImg || !lbVid) return;
 
-    // Fallback poster
+    // Fallback poster => miniature de la carte si dispo
     if (!poster) {
-      const thumb = grid.querySelector(`.media[data-type="video"][data-src="${CSS.escape(src)}"] img`);
+      const thumb = grid.querySelector(`.media[data-type="video"][data-src="${esc(src)}"] img`);
       poster = thumb?.getAttribute('src') || '';
     }
+
     lbVid.src = src;
     if (poster) lbVid.setAttribute('poster', poster); else lbVid.removeAttribute('poster');
     lbVid.style.display = 'block'; lbImg.style.display = 'none';
     lb.hidden = false; document.documentElement.style.overflow = 'hidden';
-    lbVid.play().catch(()=>{ /* autoplay bloqué par le navigateur */ });
+    lbVid.play().catch(()=>{ /* autoplay bloqué */ });
   }
+
   function closeLB(){
     if (!lb || !lbVid) return;
     lb.hidden = true; document.documentElement.style.overflow = '';

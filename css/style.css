@@ -324,51 +324,58 @@ main { display: grid; gap: 2rem; }
 .about-card .btn:hover { box-shadow: 0 6px 14px rgba(0,0,0,.28); transform: translateY(-1px); }
 .about-card .btn:active { transform: translateY(0); }
 
-/* ===== Timeline / Chronologie d'événements ===== */
+/* ===== Timeline / Chronologie d'événements (responsive & propre) ===== */
+
+/* valeurs par défaut (desktop) */
 .timeline{
+  --date: 96px;      /* taille du pavé date */
+  --gutter: 12px;    /* marge entre bord et pavé/ligne */
   position: relative;
   max-width: 900px;
   margin: .5rem auto 1.5rem;
   padding-left: 0;
   list-style: none;
 }
+
+/* ligne verticale */
 .timeline::before{
   content:"";
   position: absolute;
-  left: calc(96px + 12px);    /* position de la ligne après le bloc date */
   top: 0; bottom: 0;
+  left: calc(var(--gutter) + var(--date));
   width: 2px;
   background: #222;
   border-radius: 2px;
 }
 
+/* élément */
 .tl-item{
   position: relative;
   display: grid;
-  grid-template-columns: 108px 1fr; /* bloc date / carte */
+  grid-template-columns: var(--date) 1fr; /* pavé date / carte */
   gap: .9rem;
   align-items: start;
   margin: 0 0 1rem;
 }
 
-/* petit point sur la ligne */
+/* point sur la ligne */
 .tl-item::after{
   content:"";
   position: absolute;
-  left: calc(96px + 12px - 4px);
   top: 50%;
   transform: translateY(-50%);
+  left: calc(var(--gutter) + var(--date) - 4px);
   width: 8px; height: 8px;
   background: var(--brand);
   border-radius: 50%;
   box-shadow: 0 0 0 3px rgba(255,215,0,.15);
 }
 
-/* bloc date */
+/* pavé date */
 .tl-date{
   display: grid;
   place-items: center;
-  width: 96px; height: 96px;
+  width: var(--date); height: var(--date);
   border-radius: 14px;
   background: var(--surface);
   border: 1px solid #222;
@@ -380,6 +387,173 @@ main { display: grid; gap: 2rem; }
 .tl-date .day{ font-size: 1.35rem; font-weight: 800; }
 .tl-date .month{ text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--brand); }
 .tl-date .year{ font-size: .8rem; color: var(--muted); }
+
+/* carte */
+.tl-card{
+  background: var(--surface);
+  border: 1px solid #222;
+  border-radius: 14px;
+  padding: .9rem 1rem;
+  box-shadow: var(--shadow);
+}
+.tl-title{ margin: 0 0 .25rem; font-size: 1.05rem; }
+.tl-meta{ margin: 0 0 .55rem; color: var(--muted); }
+
+.tl-actions{ display: flex; gap: .5rem; flex-wrap: wrap; }
+.tl-actions .btn{ padding: .55rem 1rem; font-size: .95rem; }
+
+/* ===== Mobile ===== */
+/* ===== Timeline / Chronologie d'événements (responsive & propre) ===== */
+
+/* valeurs par défaut (desktop) */
+.timeline {
+    --date: 96px;       /* taille du pavé date */
+    --gutter: 12px;     /* marge entre bord et pavé/ligne */
+    position: relative;
+    max-width: 900px;
+    margin: .5rem auto 1.5rem;
+    padding-left: 0;
+    list-style: none;
+}
+
+/* ligne verticale */
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gutter) + var(--date));
+    width: 2px;
+    background: #222;
+    border-radius: 2px;
+}
+
+/* élément */
+.tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--date) 1fr; /* pavé date / carte */
+    gap: .9rem;
+    align-items: start;
+    margin: 0 0 1rem;
+}
+
+/* point sur la ligne */
+.tl-item::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: calc(var(--gutter) + var(--date) - 4px);
+    width: 8px;
+    height: 8px;
+    background: var(--brand);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, .15);
+}
+
+/* pavé date */
+.tl-date {
+    display: grid;
+    place-items: center;
+    width: var(--date);
+    height: var(--date);
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid #222;
+    box-shadow: var(--shadow);
+    text-align: center;
+    line-height: 1.05;
+    user-select: none;
+}
+.tl-date .day {
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+.tl-date .month {
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: .8rem;
+    color: var(--brand);
+}
+.tl-date .year {
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+/* carte */
+.tl-card {
+    background: var(--surface);
+    border: 1px solid #222;
+    border-radius: 14px;
+    padding: .9rem 1rem;
+    box-shadow: var(--shadow);
+}
+.tl-title {
+    margin: 0 0 .25rem;
+    font-size: 1.05rem;
+}
+.tl-meta {
+    margin: 0 0 .55rem;
+    color: var(--muted);
+}
+
+.tl-actions {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+.tl-actions .btn {
+    padding: .55rem 1rem;
+    font-size: .95rem;
+}
+
+/* ===== Mobile (corrigé) ===== */
+@media (max-width: 640px) {
+    .timeline {
+       
+        --date: 72px; /* pavé plus petit */
+        --gutter:16px;
+        padding-left: 0; /* on enlève le padding pour centrer le tout */
+    }
+
+    /* la ligne verticale se centre sur la page */
+    .timeline::before {
+        /* left: 50%; */
+        left: calc(var(--gutter)+(var(--date/2)));
+        transform: translateX(-50%);
+    }
+    
+    /* l'élément de la chronologie devient une colonne */
+    .tl-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* centre les éléments de la colonne */
+        gap: 0.5rem; /* un petit espace entre la date et la carte */
+        margin-bottom: 2rem;
+    }
+    
+    /* le pavé date n'a plus besoin de positionnement spécial */
+    .tl-date {
+        position: relative;
+        left: auto;
+        top: auto;
+    }
+    
+    /* le point sur la ligne se positionne au milieu de la date */
+    .tl-item::after {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        top: calc(var(--date) / 2);
+    }
+    
+    /* la carte se centre également et prend la largeur complète */
+    .tl-card {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
 
 /* carte event */
 .tl-card{
@@ -400,7 +574,7 @@ main { display: grid; gap: 2rem; }
   .timeline::before{ left: 20px; }
   .tl-item{
     grid-template-columns: 1fr;
-    padding-left: 44px;                /* place pour la ligne et le point */
+    padding-left: 40px;                /* place pour la ligne et le point */
   }
   .tl-item::after{ left: 16px; }
   .tl-date{ width: 72px; height: 72px; position: absolute; left: 0; top: .4rem; }
@@ -598,6 +772,34 @@ main { display: grid; gap: 2rem; }
   padding: .35rem .6rem;
 }
 .lightbox-close:hover{ background: rgba(0,0,0,.7); }
+
+/* === Timeline (mobile) === */
+@media (max-width:640px){
+  .timeline{--date:72px;--gutter:16px}
+  .timeline::before{left:calc(var(--gutter) + (var(--date)/2))}
+  .tl-item{grid-template-columns:1fr;padding-left:calc(var(--gutter) + var(--date) + 12px);margin-bottom:1rem}
+  .tl-item::after{left:calc(var(--gutter) + (var(--date)/2) - 4px)}
+  .tl-date{position:absolute;left:var(--gutter);top:.25rem;width:var(--date);height:var(--date)}
+  .tl-card{margin-top:.2rem}
+}
+
+/* === Layout === */
+main{display:grid;gap:2rem}
+.events{max-width:1200px;margin:0 auto;padding:0 1rem 1rem}
+.events>h2{text-align:center;margin-bottom:1rem}
+
+/* === Timeline (desktop) === */
+.timeline{--date:96px;--gutter:12px;position:relative;max-width:900px;margin:.5rem auto 1.5rem;padding-left:0;list-style:none}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--gutter) + var(--date));width:2px;background:#222;border-radius:2px}
+.tl-item{position:relative;display:grid;grid-template-columns:var(--date) 1fr;gap:.9rem;align-items:start;margin:0 0 1rem}
+.tl-item::after{content:"";position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--gutter) + var(--date) - 4px);width:8px;height:8px;background:var(--brand);border-radius:50%;box-shadow:0 0 0 3px rgba(255,215,0,.15)}
+.tl-date{display:grid;place-items:center;width:var(--date);height:var(--date);border-radius:14px;background:var(--surface);border:1px solid #222;box-shadow:var(--shadow);text-align:center;line-height:1.05;user-select:none}
+.tl-date .day{font-size:1.35rem;font-weight:800}
+.tl-date .month{text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;color:var(--brand)}
+.tl-date .year{font-size:.8rem;color:var(--muted)}
+.tl-card{background:var(--surface);border:1px solid #222;border-radius:14px;padding:.9rem 1rem;box-shadow:var(--shadow)}
+.tl-title{margin:0 0 .25rem;font-size:1.05rem}
+.tl-meta{margin:0 0 .55rem;color:var(--muted)}
 
 
 /* ==========================
